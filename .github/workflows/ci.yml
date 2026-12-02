@@ -1,0 +1,53 @@
+name: trestle-ci
+
+on:
+
+  push:
+
+    paths: 
+
+      - "infra/**"
+      - ".github/workflows/ci.yml"
+
+  # TODO: Add pull request to 'on' key
+
+
+
+jobs:
+
+  terraform-analyze:
+
+    runs-on: ubuntu-24.04
+
+
+    defaults:
+      
+      run:
+
+        working-directory: infra
+
+    
+
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: hashicorp/setup-terraform@v3  
+        with:      
+          terraform_version: "1.6.6"
+      
+      - name: "terraform format check"
+      
+        run: terraform fmt -check -recursive
+        
+      - name: "terraform vali-initialization"
+      
+        run: terraform init -backend=false
+
+      - name: "terraform code validation"
+      
+        run: terraform validate
+
+
+
+
+
