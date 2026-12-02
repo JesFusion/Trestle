@@ -65,5 +65,11 @@ variable "the_github_repo" {
 }
 
 
+data "aws_availability_zones" "available-azs" {
+    state = "available"
+}
+
+
+
 
 
