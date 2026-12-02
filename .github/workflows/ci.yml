@@ -6,7 +6,7 @@ on:
 
     paths: 
 
-      - "infra/**"
+      - "infrastructure/**"
       - ".github/workflows/ci.yml"
 
   # TODO: Add pull request to 'on' key
